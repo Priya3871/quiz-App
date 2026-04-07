@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz App</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #1d2671, #c33764);
+            color: white;
+        }
+
+        h2 {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .question {
+            padding: 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+        }
+
+        p {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+        }
+
+        input {
+            margin-right: 10px;
+        }
+
+        .submit-btn {
+            display: block;
+            margin: 30px auto;
+            padding: 12px 30px;
+            font-size: 18px;
+            background: #00c6ff;
+            border: none;
+            color: black;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #0072ff;
+            color: white;
+        }
+
+        #result {
+            text-align: center;
+            font-size: 22px;
+            padding: 20px;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+<body>
+
+    <h2>Simple Quiz</h2>
+
+    <form id="quizForm">
+
+        <div class="question">
+            <p>1. HTML full form enna?</p>
+            <label><input type="radio" name="q1" value="a"> Hyper Text Markup Language</label>
+            <label><input type="radio" name="q1" value="b"> High Text Machine Language</label>
+            <label><input type="radio" name="q1" value="c"> Hyper Tool Multi Language</label>
+        </div>
+
+        <div class="question">
+            <p>2. CSS use enna?</p>
+            <label><input type="radio" name="q2" value="a"> Styling</label>
+            <label><input type="radio" name="q2" value="b"> Programming</label>
+            <label><input type="radio" name="q2" value="c"> Database</label>
+        </div>
+
+        
+        <div class="question">
+            <p>3. JavaScript use enna?</p>
+            <label><input type="radio" name="q3" value="a"> Interactivity</label>
+            <label><input type="radio" name="q3" value="b"> Styling</label>
+            <label><input type="radio" name="q3" value="c"> Database</label>
+        </div>
+
+        <div class="question">
+            <p>4. Who was created HTML?</p>
+            <label><input type="radio" name="q4" value="a"> John Mathew</label>
+            <label><input type="radio" name="q4" value="b"> Tim Berners-Lee</label>
+            <label><input type="radio" name="q4" value="c"> Sobin Cuee</label>
+        </div>
+
+        <div class="question">
+            <p>5. JavaScript use enna?</p>
+            <label><input type="radio" name="q5" value="a"> Interactivity</label>
+            <label><input type="radio" name="q5" value="b"> Styling</label>
+            <label><input type="radio" name="q5" value="c"> Database</label>
+        </div>
+        <button type="button" class="submit-btn" onclick="checkAnswers()">Submit</button>
+
+    </form>
+
+    <div id="result"></div>
+
+    <script>
+        function checkAnswers() {
+            let score = 0;
+
+            let answers = {
+                q1: "a",
+                q2: "a",
+                q3: "a",
+                q4: "b",
+                q5: "a"
+            };
+
+            for (let key in answers) {
+                let selected = document.querySelector('input[name="' + key + '"]:checked');
+                if (selected && selected.value === answers[key]) {
+                    score++;
+                }
+            }
+
+            document.getElementById("result").innerHTML = "Your Score: " + score;
+        }
+    </script>
+
+</body>
+</html>
